@@ -73,7 +73,8 @@ Another good option to enhance security and failover is to have multiple multisi
 So first good idea is to separate the zerostate wallet from validator wallets. The benefits are obvious, losing any or all nodes won’t lead to loss of all funds and it would give flexibility for multisig valditaros setup in choice of x/y-m-n numbers whereas for zerostate wallet the strategy might be completely different (including simple wallet)) and might serve other goals and purposes.
 Next obvious thing by definition is that signers don’t have their separate wallets, they only confirm transaction on existing ones.
 
-Which brings us to the fact that in a-b-c setup, number of validator wallets w <= b. Which brings us to new notation b-c/w node setup, which becomes simply b-c setup when w = 1.
+Which brings us to the fact that in a-b-c setup, number of validator wallets w <= b. Which brings us to new notation 
+**b-c/w node setup**, which becomes simply b-c setup when w = 1.
 
 So for 2-1 setup, we might have either 1 or 2 validator wallets. For 1 wallet we did a small research so far, for 2 wallet setup things get dirty and complicated. We’ll explore it later and here will just put some limitations. 
 The major limitation is symmetry, let’s consider all validators to be equal and each wallet for node setup to have identical x/y-m-n multisig setup. Symmetry also applies to validators setup, all should have equal number of keypairs, the same applies to signers. 
@@ -86,5 +87,12 @@ Staking also brings the limitations to possible setups as stakes are returned on
 ## Proposed setup
 Currently the proposed setup is 2-1/2 node setup with 4/5 - 3 - 1 multisig setup (see picture 3), where Validator 1 and Validator 2 share 1 key for each wallet, and Signer has unique key for each wallet. Which is similar to what we have researched earlier but makes validator and signer nodes asymmetrical in number of keypairs held. It would also allow easier in future to bring more signer nodes if needed and scale it to 2-2/2 node setup for example. It gives more flexibility to configuration of validator nodes and keypairs obviously than 2/3 -1 setup without losing any security or redundancy. 3/5-3-1 or 4/5-3-2 multisig wallet setup might also be a good alternative to proposed setup but needs more statistical research, as well as 2-1 node setup.
 
+[Picture 3. 2-1/2 node with 4/5-3-2 multisig setup](https://www.dropbox.com/s/3nlzhxyr6ii7cmx/Free%20TON%20Multi%20Validator%20Setup%282%29.png)
 
-Picture 3. 2-1/2 node with 4/5-3-2 multisig setup
+##Automation
+
+With this ideas in mind 3 scripts for automation are proposed, so each validator can independently and securely recover stakes, make new stakes and sign other transactions based on some criterias, as destination address for example or signsRequired attributes.
+
+For proposed setup it might work as so:
+1. Validator 1 during new elections initiated 1 transaction for stake recovery, 1 transaction for new stake and signs these transactions with 2 or 3 keys. Validator 2 does the same.
+2. Validator 1 continuosly monitors for Validator 2 transactions and signs them with his keys, Validator 2 does the same for Validator 1 transactions. Each validator can filter transaction based on their criterias as mentioned above.
