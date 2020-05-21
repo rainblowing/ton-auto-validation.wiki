@@ -17,10 +17,12 @@
 
 ## Goals
 For the purpose of generalizing this specification we assume that we are acting in centralized environments like Amazon AWS, DigitalOcean, Heroku, etc but with decentralised agents, where 2 or more parties might control the keys in equal or unequal proportions or in other words decentralized validator setup acting over centralized environment lika AWS to proceed with centralized staking on decentralized blockchain environment.
+
 The major goal is to make redundant and failover setup of two or more validators with multisig wallets, minimum viable setup and maximum possible uptime and security.
 The expected SLA of setup is 99.99% based on SLA of data centers like Amazon AWS, DigitalOcean and alike.
+
 This specification doesn’t cover OS and SSH security issues. For these refer to google and articles like https://www.digitalocean.com/community/tutorials/how-to-set-up-ssh-keys-on-ubuntu-1804
-It also doesn’t cover installation and configuration of nodes and wallets, for this refer to [https://github.com/tonlabs](Ton Labs github readmes’)
+It also doesn’t cover installation and configuration of nodes and wallets, for this refer to TON Labs github https://github.com/tonlabs
 It also doesn’t cover choice of co-locations or hardware, the only good suggestion here is trying to distribute nodes on different networks and/or co-locations to minimize risk of 2 or more nodes failover due to co-location power outage or massive networks ddos attacks.
 
 
