@@ -29,7 +29,7 @@ It also doesn’t cover choice of co-locations or hardware, the only good sugges
 
 
 ## General Idea
-The major idea is that two nodes might be insufficient to provide setup with desired goals in mind, due to the fact that if we need two nodes at least to sign the transactions and one fails the validation is stuck, which make it similar to Raid 0
+The major idea is that two nodes might be insufficient to provide setup with desired goals in mind, due to the fact that if we need two nodes at least to sign the transactions and one fails the validation is stuck, which make it similar to Raid 0 https://en.wikipedia.org/wiki/RAID#RAID_0.
 To continue this Raid analogy, the more or less optimum in terms of efficiency and redundancy today are Raid 4 to 6 depending on the level of redundancy and efficiency needed. Without any references here we might assume that Raid 5 is probably the most widely used today and is the closest analogy to the proposed setup, though we have to bare in mind the analogy is purely theoretical and is brought here for the sake of better understanding.
 
 The main difference with the Raid 5 analogy though is that we don’t treat nodes equally in our setup and each node can be either Validator (heavyweight) or Signer (lightweight). The reason for this is that we don’t have to impose on us the limitations of conventional hard drives, which are hardly limited by hardware controller capabilities, therefore have limited ability to perform complicated governance (this is usually done on OS level or by specialized software from companies like Amazon, Synology, Qnap etc). Another good exercise would be to draw analogies to Amazon S3 architecture, distributed databases like DynamoDB and distributed message brokers like Kafka, but we’ll stop it here and leave it at the reader’s discretion.
@@ -41,9 +41,9 @@ Let’s assume for the moment that 2 nodes of 3 will be Validators and the third
 Bearing in mind “no simple wallets” idea for simplicity sake at the moment let’s assume as well that we have just 1 multisig wallet to operate with.
 (this setup is similar to minimum Raid 5 setup with 3 disks, where however one node is used just for parity purposes only, not possible in classical Raid 5 setup)
 
-On picture 1 there is a diagram of how this setup looks like. Let’s research how this setup might work. If both validators fail the situation is messy but can be solved potentially by adding more validators in future. If the signer fails, because each validator acts also as a signer, that won’t ruin the validation cycle. If 1 validator and 1 signer fails, we are in trouble again but again this can be solved by adding more signers and/or validators. The conclusion is that this system is definitely more failover than 2-node system but still intolerant to more than one node failover. So for now let’s call it 2-1 node setup , meaning that we have 3-node system with 2 validators and 1 signer (or b-c node setup with b validators and c signers).
+On picture 1 there is a diagram of how this setup looks like. Let’s research how this setup might work. If both validators fail the situation is messy but can be solved potentially by adding more validators in future. If the signer fails, because each validator acts also as a signer, that won’t ruin the validation cycle. If 1 validator and 1 signer fails, we are in trouble again but again this can be solved by adding more signers and/or validators. The conclusion is that this system is definitely more failover than 2-node system but still intolerant to more than one node failover. So for now let’s call it **2-1 node setup** , meaning that we have 3-node system with 2 validators and 1 signer (or b-c node setup with b validators and c signers).
 
-
+![Picture 1. 2-1 node setup](https://www.dropbox.com/s/u3hwgwasgd1u3dc/Free%20TON%20Multi%20Validator%20Setup.png?dl=0)
 Picture 1. 2-1 node setup
 
 
