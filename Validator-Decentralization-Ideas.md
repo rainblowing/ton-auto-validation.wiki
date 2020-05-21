@@ -1,9 +1,9 @@
 ## Dictionary
-**Node **- Free TON Node
-**Signer **- Free Ton Node which holds the keys for signing transactions, lightweight node that doesn’t require to be synced with blockchain
-**Validator **- Signer which also might originate the transactions with full blockchain sync
-**Keypair **- seed phrase or pubkey/secret pair used to sign the transactions
-**Confirmator **- Holder of one of the keypairs
+**Node** - Free TON Node
+**Signer** - Free Ton Node which holds the keys for signing transactions, lightweight node that doesn’t require to be synced with blockchain
+**Validator** - Signer which also might originate the transactions with full blockchain sync
+**Keypair** - seed phrase or pubkey/secret pair used to sign the transactions
+**Confirmator** - Holder of one of the keypairs
 **Simple wallet** - Free TON wallet without multisig
 **Multisig wallet** - Free TON wallet with multisig
 **Failover/Redundant setup** - setup where if one of the nodes fails (due to power outage, network ddos attack or other reasons) the system automatically switches governance to other nodes.
@@ -14,7 +14,7 @@ For the purpose of generalizing this specification we assume that we are acting 
 The major goal is to make redundant and failover setup of two or more validators with multisig wallets, minimum viable setup and maximum possible uptime and security.
 The expected SLA of setup is 99.99% based on SLA of data centers like Amazon AWS, DigitalOcean and alike.
 This specification doesn’t cover OS and SSH security issues. For these refer to google and articles like https://www.digitalocean.com/community/tutorials/how-to-set-up-ssh-keys-on-ubuntu-1804
-It also doesn’t cover installation and configuration of nodes and wallets, for this refer to Ton Labs github readmes’
+It also doesn’t cover installation and configuration of nodes and wallets, for this refer to [https://github.com/tonlabs](Ton Labs github readmes’)
 It also doesn’t cover choice of co-locations or hardware, the only good suggestion here is trying to distribute nodes on different networks and/or co-locations to minimize risk of 2 or more nodes failover due to co-location power outage or massive networks ddos attacks.
 
 
