@@ -45,7 +45,7 @@ On picture 1 there is a diagram of how this setup looks like. Let’s research h
 
 So for now let’s call it **2-1 node setup** , meaning that we have 3-node system with 2 validators and 1 signer (or b-c node setup with b validators and c signers).
 
-[Picture 1. 2-1 node setup](https://www.dropbox.com/s/u3hwgwasgd1u3dc/Free%20TON%20Multi%20Validator%20Setup.png)
+![Picture 1. 2-1 node setup](https://www.dropbox.com/s/k3dtx4708qx1iqh/Free%20TON%20Multi%20Validator%20Setup.jpg)
 
 
 ## Multisig wallets
