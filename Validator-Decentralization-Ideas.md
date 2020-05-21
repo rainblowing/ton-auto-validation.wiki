@@ -41,9 +41,11 @@ Let’s assume for the moment that 2 nodes of 3 will be Validators and the third
 Bearing in mind “no simple wallets” idea for simplicity sake at the moment let’s assume as well that we have just 1 multisig wallet to operate with.
 (this setup is similar to minimum Raid 5 setup with 3 disks, where however one node is used just for parity purposes only, not possible in classical Raid 5 setup)
 
-On picture 1 there is a diagram of how this setup looks like. Let’s research how this setup might work. If both validators fail the situation is messy but can be solved potentially by adding more validators in future. If the signer fails, because each validator acts also as a signer, that won’t ruin the validation cycle. If 1 validator and 1 signer fails, we are in trouble again but again this can be solved by adding more signers and/or validators. The conclusion is that this system is definitely more failover than 2-node system but still intolerant to more than one node failover. So for now let’s call it **2-1 node setup** , meaning that we have 3-node system with 2 validators and 1 signer (or b-c node setup with b validators and c signers).
+On picture 1 there is a diagram of how this setup looks like. Let’s research how this setup might work. If both validators fail the situation is messy but can be solved potentially by adding more validators in future. If the signer fails, because each validator acts also as a signer, that won’t ruin the validation cycle. If 1 validator and 1 signer fails, we are in trouble again but again this can be solved by adding more signers and/or validators. The conclusion is that this system is definitely more failover than 2-node system but still intolerant to more than one node failover. 
 
-![Picture 1. 2-1 node setup](https://www.dropbox.com/s/u3hwgwasgd1u3dc/Free%20TON%20Multi%20Validator%20Setup.png?dl=0)
+So for now let’s call it **2-1 node setup** , meaning that we have 3-node system with 2 validators and 1 signer (or b-c node setup with b validators and c signers).
+
+![Picture 1. 2-1 node setup](https://www.dropbox.com/s/u3hwgwasgd1u3dc/Free%20TON%20Multi%20Validator%20Setup.png)
 Picture 1. 2-1 node setup
 
 
@@ -52,13 +54,13 @@ Picture 1. 2-1 node setup
 To continue further we need first to understand how multisig wallets might be configured to assist us with the overall redundant and secure validator setup.
 We won’t again cover technical aspects of multisig wallet setup and their operation, for this refer to Ton Labs documentation.
 
-We’ll use notation x/y confirmators, which refers to x required confirmators out of y possible.
+We’ll use notation **x/y confirmators**, which refers to x required confirmators out of y possible.
 We also won’t be covering situations where x < y/2 for now, as obviously it’s more insecure and theoretically might work with big a-b-c node setups but contradicts the goal of this specification - the smallest possible a-b-c setup.
 
 Again the simplest possible setup besides simple wallet is setup with 2/2 confirmators. Which works well in general cases but for 2-1 validator setup means that at least one key will be shared between 2 nodes and failure of the node with just one unique key would bring the system to inability to sign the transactions. The other extreme is sharing both keys between all nodes but it basically turns such multisig into “complicated simple wallet”.
 
 Next option is 2/3 confirmators. If 2 validators and 1 signer each hold unique keypair, it seems like a good redundant setup. For 3/3 confirmators and 1 keypair holder it’s not the case anymore because in case of 1-node failure the confirmation stops but at least the origination doesn’t. For 3/3 confirmators the option is to distribute two keys to each node, which would basically turn it into 2/3 confirmators with one keypair for a node but with some extensibility in future in mind.
-Again let’s give it a name x/y-m-n multisig setup where x is the number of required confirmation in multisig wallet, y is the total number of keypairs, m is the number of keypairs on validators, n is the number of keypairs on signer node. If m=n, the short version is x/y-z multisig setup (see picture 2). 
+Again let’s give it a name **x/y-m-n multisig setup** where x is the number of required confirmation in multisig wallet, y is the total number of keypairs, m is the number of keypairs on validators, n is the number of keypairs on signer node. If m=n, the short version is x/y-z multisig setup (see picture 2). 
 Note. m+n shouldn’t be necessary equal to y, as some keys might be shared among validators and/or signers.
 
 Not diving deep in math and statistics based on empirical evidence for 3 confirmators the best setup for our goals seems to be 2/3 - 1 - 1 setup (or simply 2/3 - 1 setup). All options of 3/3-2-2 (or simply 3/3-2 setup) or 3/3 - 2 - 1 don’t give any benefits for redundancy but in terms of security are worse because losing any node to an attacker would lead to expose two of three keys instead of 1 in case of 2/3 - 1 multisig setup.
