@@ -1,5 +1,6 @@
 ## Dictionary
 **Node** - Free TON Node
+
 **Signer** - Free Ton Node which holds the keys for signing transactions, lightweight node that doesn’t require to be synced with blockchain
 **Validator** - Signer which also might originate the transactions with full blockchain sync
 **Keypair** - seed phrase or pubkey/secret pair used to sign the transactions
