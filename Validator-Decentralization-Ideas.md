@@ -2,11 +2,16 @@
 **Node** - Free TON Node
 
 **Signer** - Free Ton Node which holds the keys for signing transactions, lightweight node that doesn’t require to be synced with blockchain
+
 **Validator** - Signer which also might originate the transactions with full blockchain sync
+
 **Keypair** - seed phrase or pubkey/secret pair used to sign the transactions
 **Confirmator** - Holder of one of the keypairs
+
 **Simple wallet** - Free TON wallet without multisig
+
 **Multisig wallet** - Free TON wallet with multisig
+
 **Failover/Redundant setup** - setup where if one of the nodes fails (due to power outage, network ddos attack or other reasons) the system automatically switches governance to other nodes.
  
 
