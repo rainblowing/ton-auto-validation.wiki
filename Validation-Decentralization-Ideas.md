@@ -89,7 +89,7 @@ Currently the proposed setup is 2-1/2 node setup with 4/5 - 3 - 1 multisig setup
 
 [Picture 3. 2-1/2 node with 4/5-3-2 multisig setup](https://www.dropbox.com/s/3nlzhxyr6ii7cmx/Free%20TON%20Multi%20Validator%20Setup%282%29.png)
 
-##Automation
+## Automation
 
 With this ideas in mind 3 scripts for automation are proposed, so each validator can independently and securely recover stakes, make new stakes and sign other transactions based on some criterias, as destination address for example or signsRequired attributes.
 
